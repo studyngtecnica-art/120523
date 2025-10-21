@@ -1,0 +1,142 @@
+/* ======================================= */
+/* ESTILOS GLOBALES Y FONDO */
+/* ======================================= */
+body {
+    /* Fondo de la página en un morado muy claro/lavanda */
+    background-color: #F0E6F7; /* Lavanda muy pálido */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif; 
+    color: #333; 
+}
+
+/* ======================================= */
+/* CONTENEDOR DE LA GALERÍA (SLIDER) */
+/* ======================================= */
+#slider-container {
+    position: relative;
+    width: 90vw; 
+    max-width: 1000px; 
+    height: 60vh; /* Altura para acomodar la "escalera" */
+    max-height: 500px; 
+    overflow: hidden; 
+    background-color: white; 
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(102, 0, 102, 0.2); /* Sombra morada */
+}
+
+/* ======================================= */
+/* GRUPO DE DIAPOSITIVAS (3 ELEMENTOS) */
+/* ======================================= */
+.slide-group {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    
+    display: flex; /* Usamos Flexbox */
+    justify-content: space-around; /* Distribuye los 3 elementos horizontalmente */
+    align-items: center; 
+    gap: 15px; 
+    padding: 15px;
+    box-sizing: border-box;
+
+    opacity: 0; 
+    transition: opacity 1.5s ease-in-out; /* Transición para el cambio de grupo */
+}
+
+.slide-group.active {
+    opacity: 1; 
+}
+
+/* ======================================= */
+/* HILO ROJO - Simula el camino escalonado */
+/* ======================================= */
+.slide-group::after {
+    content: '';
+    position: absolute;
+    /* Degradado para simular el hilo rojo escalonado */
+    background: repeating-linear-gradient(
+        45deg,
+        #E74C3C, /* Rojo */
+        #E74C3C 10px,
+        #A93226 10px, /* Rojo más oscuro */
+        #A93226 20px
+    );
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Por debajo de las fotos/videos */
+    opacity: 0.5; 
+    /* Esta forma crea el efecto visual de un camino escalonado o zigzagueante */
+    clip-path: polygon(0% 20%, 30% 30%, 35% 45%, 65% 55%, 70% 70%, 100% 80%, 100% 100%, 0% 100%);
+}
+
+/* ======================================= */
+/* ELEMENTOS INDIVIDUALES (FOTOS/VIDEOS) - LA ESCALERA */
+/* ======================================= */
+.slide-item {
+    display: block;
+    width: 30%; /* Ancho para que quepan 3 */
+    height: 40%; /* Menos altura para poder escalonar */
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    z-index: 2; /* Encima del hilo rojo */
+    border: 3px solid white; /* Borde de contraste */
+}
+
+/* 1. Posición del primer escalón (Arriba) */
+.slide-group .slide-item:nth-child(1) {
+    align-self: flex-start; /* Se alinea a la parte superior */
+    margin-top: 5%;
+}
+
+/* 2. Posición del segundo escalón (Medio) */
+.slide-group .slide-item:nth-child(2) {
+    align-self: center; /* Se alinea al centro */
+    height: 50%; /* Lo hacemos un poco más grande para destacarlo */
+}
+
+/* 3. Posición del tercer escalón (Abajo) */
+.slide-group .slide-item:nth-child(3) {
+    align-self: flex-end; /* Se alinea a la parte inferior */
+    margin-bottom: 5%;
+}
+
+/* Asegura que el contenido del video se ajuste al marco */
+.slide-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* ======================================= */
+/* BOTÓN DE MÚSICA (Morado y Blanco) */
+/* ======================================= */
+#toggle-musica {
+    margin-top: 30px;
+    padding: 12px 25px;
+    
+    /* Tono de morado vibrante */
+    background-color: #8A2BE2; /* Azul violeta */
+    color: white;
+    
+    border: 2px solid #6A0DAD; /* Borde de morado más oscuro */
+    border-radius: 30px; /* Botón redondeado */
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    
+    transition: background-color 0.3s ease;
+}
+
+#toggle-musica:hover {
+    background-color: #6A0DAD; /* Oscurecer al pasar el mouse */
+}
